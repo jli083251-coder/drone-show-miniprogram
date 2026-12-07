@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "星幕演示",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "brand-header": "/components/brand-header/brand-header"
+  }
+}

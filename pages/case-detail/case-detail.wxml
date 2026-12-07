@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="video-section" wx:if="{{caseData.publicVideoUrl || caseData.videoUrl}}">
+    <video
+      wx:if="{{caseData.videoUrl && !videoError}}"
+      class="case-video"
+      src="{{caseData.videoUrl}}"
+      poster="{{caseData.cover}}"
+      title="{{caseData.title}}"
+      controls
+      show-center-play-btn
+      show-fullscreen-btn
+      object-fit="contain"
+      binderror="onVideoError"
+    ></video>
+    <view class="video-placeholder" wx:else>
+      <image wx:if="{{caseData.cover}}" class="video-poster" src="{{caseData.cover}}" mode="aspectFit"></image>
+      <view class="video-state">
+        <text>{{videoLoading ? '视频加载中…' : '视频暂时无法播放'}}</text>
+        <button wx:if="{{videoError && !videoLoading}}" class="video-retry" bindtap="loadVideo">重新加载</button>
+      </view>
+    </view>
+  </view>
+  <swiper wx:else class="cover-swiper" indicator-dots autoplay circular>
+    <swiper-item wx:for="{{caseData.images}}" wx:key="*this">
+      <view class="cover-slide">
+        <image class="cover-image" src="{{item}}" mode="aspectFill"></image>
+        <view class="cover-shade"></view>
+        <view class="cover-title">{{caseData.title}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="info-card">
+    <view class="title">{{caseData.title}}</view>
+    <view class="detail-tags">
+      <text class="detail-tag" wx:for="{{caseData.themes}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="meta">
+      <view class="meta-item" wx:if="{{caseData.drones}}">
+        <text class="meta-label">无人机数量</text>
+        <text class="meta-value">{{caseData.drones}} 架</text>
+      </view>
+      <view class="meta-item" wx:if="{{caseData.city}}">
+        <text class="meta-label">地点</text>
+        <text class="meta-value">{{caseData.city}}</text>
+      </view>
+      <view class="meta-item" wx:if="{{caseData.date}}">
+        <text class="meta-label">日期</text>
+        <text class="meta-value">{{caseData.date}}</text>
+      </view>
+      <view class="meta-item" wx:if="{{caseData.duration}}">
+        <text class="meta-label">时长</text>
+        <text class="meta-value">{{caseData.duration}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="desc-card">
+    <view class="desc-title">案例介绍</view>
+    <view class="desc-content">{{caseData.desc}}</view>
+  </view>
+
+  <view class="show-image-card" wx:if="{{caseData.showImages.length}}">
+    <view class="desc-title">无人机表演照片</view>
+    <image
+      wx:for="{{caseData.showImages}}"
+      wx:key="*this"
+      class="show-image"
+      src="{{item}}"
+      mode="widthFix"
+      lazy-load="true"
+      bindtap="previewShowImage"
+      data-src="{{item}}"
+      aria-label="点击查看无人机表演照片大图"
+    ></image>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="fav-btn {{isFavorite ? 'active' : ''}}" bindtap="toggleFavorite">
+      <text class="fav-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+      <text class="fav-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="cta-btn" bindtap="goBooking">我也要这样的</view>
+  </view>
+</view>

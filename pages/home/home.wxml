@@ -1,0 +1,101 @@
+<brand-header show-actions="{{true}}" bind:search="onSearchTap" />
+<view class="page">
+  <view class="section product-section">
+    <view class="section-title">产品介绍</view>
+    <view class="product-section-note">从编队灯光到多元表演，探索夜空创意</view>
+    <view class="product-entry" bindtap="openProduct" role="button" aria-label="查看一机多用产品介绍">
+      <view class="product-entry-heading">
+        <view class="product-entry-eyebrow">DEMO · 智能编队系统</view>
+        <view class="product-entry-title">一机多用</view>
+        <view class="product-entry-subtitle">一架无人机，多种表演创意</view>
+      </view>
+      <image class="product-entry-image" src="{{product.heroImage}}" mode="aspectFill"></image>
+      <view class="product-entry-footer">
+        <text class="product-entry-modes">灯光编队 · 主题灯影 · 烟迹表演</text>
+        <view class="product-entry-more">了解产品 <text>↗</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-tabs">
+    <view class="tab {{tab === 'cases' ? 'active' : ''}}" bindtap="switchTab" data-tab="cases">
+      <text>案例</text>
+      <view class="tab-line"></view>
+    </view>
+    <view class="tab {{tab === 'gallery' ? 'active' : ''}}" bindtap="switchTab" data-tab="gallery">
+      <text>图库</text>
+      <view class="tab-line"></view>
+    </view>
+  </view>
+
+  <view class="case-more-row" wx:if="{{tab === 'cases'}}">
+    <view class="case-more-link" bindtap="goMoreCases" role="button" aria-label="查看更多案例">
+      <text>查看更多案例</text>
+      <text class="case-more-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="case-grid" wx:if="{{tab === 'cases'}}">
+    <view class="case-cell" wx:for="{{cases}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="case-cover">
+        <image wx:if="{{item.cover}}" class="case-cover-image" src="{{item.cover}}" mode="aspectFill" lazy-load></image>
+        <view class="case-cover-shade"></view>
+        <view class="case-title-overlay">{{item.title}}</view>
+      </view>
+      <view class="case-labels">
+        <view class="case-label-list">
+          <text class="case-label" wx:for="{{item.themes}}" wx:for-item="theme" wx:key="*this">{{theme}}</text>
+        </view>
+        <image class="case-brand-logo" src="/images/brand-logo.jpg" mode="aspectFit" aria-label="星幕演示 Logo"></image>
+      </view>
+      <view class="case-meta">
+        <view class="case-tag" wx:if="{{item.drones}}">{{item.drones}} 架</view>
+        <view class="case-meta-text" wx:if="{{item.city}}">{{item.city}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="gallery-grid" wx:if="{{tab === 'gallery'}}">
+    <view class="gallery-cell" wx:for="{{gallery}}" wx:key="id" data-id="{{item.id}}" bindtap="goGalleryItem">
+      <image class="gallery-cover-image" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+      <view class="gallery-cover-shade"></view>
+      <view class="gallery-category" wx:if="{{item.category && item.category !== item.title}}">{{item.category}}</view>
+      <view class="gallery-title">{{item.title}}</view>
+    </view>
+  </view>
+
+  <view class="section performance-section">
+    <view class="section-title">演出实力</view>
+    <view class="performance-card">
+      <image class="performance-background" src="/images/demo-orbit.jpg" mode="aspectFill"></image>
+      <view class="performance-overlay"></view>
+      <view class="performance-grid">
+        <view class="performance-item">
+          <view class="performance-number">{{performance.shows}}</view>
+          <view class="performance-label">表演场次</view>
+        </view>
+        <view class="performance-divider"></view>
+        <view class="performance-item">
+          <view class="performance-number">{{performance.flights}}</view>
+          <view class="performance-label">飞行架次</view>
+        </view>
+        <view class="performance-divider"></view>
+        <view class="performance-item">
+          <view class="performance-number">{{performance.cities}}</view>
+          <view class="performance-label">覆盖城市</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section consultant-section">
+    <view class="consultant-card" bindtap="goSupport">
+      <view class="consultant-mark">1v1</view>
+      <view class="consultant-copy">
+        <view class="consultant-title">1v1咨询顾问</view>
+        <view class="consultant-desc">专属顾问为您沟通活动方案</view>
+      </view>
+      <view class="consultant-arrow">›</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{currentTab === 'case' ? 'active' : ''}}" data-tab="case" bindtap="switchTab">案例 ({{caseFavs.length}})</view>
+    <view class="tab {{currentTab === 'gallery' ? 'active' : ''}}" data-tab="gallery" bindtap="switchTab">图库 ({{galleryFavs.length}})</view>
+  </view>
+
+  <view wx:if="{{currentTab === 'case'}}">
+    <view class="list" wx:if="{{caseFavs.length > 0}}">
+      <case-card wx:for="{{caseFavs}}" wx:key="id" case="{{item}}" bind:tap="goCaseDetail"></case-card>
+    </view>
+    <view class="empty" wx:else>
+      <view class="empty-icon">💝</view>
+      <view class="empty-text">还没有收藏案例</view>
+    </view>
+  </view>
+
+  <view wx:if="{{currentTab === 'gallery'}}">
+    <view class="gallery-grid" wx:if="{{galleryFavs.length > 0}}">
+      <view class="gallery-item" wx:for="{{galleryFavs}}" wx:key="targetId" bindtap="previewFav" data-image="{{item.image}}" data-title="{{item.title}}">
+        <image class="gallery-cover" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="gallery-shade"></view>
+        <view class="gallery-category" wx:if="{{item.category && item.category !== item.title}}">{{item.category}}</view>
+        <view class="gallery-title">{{item.title}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <view class="empty-icon">💝</view>
+      <view class="empty-text">还没有收藏图库</view>
+    </view>
+  </view>
+</view>
+
+<view class="overlay" wx:if="{{previewVisible}}" bindtap="closePreview">
+  <view class="overlay-content">
+    <image class="preview-image" src="{{previewImage}}" mode="aspectFit"></image>
+    <view class="preview-shade"></view>
+    <view class="overlay-title">{{previewTitle}}</view>
+  </view>
+  <view class="overlay-hint">点击任意处关闭</view>
+</view>

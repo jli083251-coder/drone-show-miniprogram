@@ -1,0 +1,127 @@
+.page {
+  min-height: 100vh;
+  background: #FFFBF7;
+  padding-bottom: 40rpx;
+}
+
+.local-note { padding: 24rpx 32rpx 0; font-size: 22rpx; color: #9B8E85; line-height: 1.6; }
+.inquiry-actions { display: flex; gap: 16rpx; padding-top: 20rpx; }
+.copy-button { flex: 1; margin: 0; font-size: 23rpx; border-radius: 32rpx; background: #FFF0E3; color: #B85F2B; }
+.copy-button::after { border: none; }
+
+.tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-bottom: 1rpx solid #F0E8DE;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 30rpx;
+  color: #666666;
+  position: relative;
+}
+
+.tab.active {
+  color: #E8782C;
+  font-weight: 600;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #F08A3E, #E8782C);
+  border-radius: 3rpx;
+}
+
+.order-list {
+  padding: 24rpx 32rpx;
+}
+
+.order-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 16rpx rgba(180, 120, 60, 0.06);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background: linear-gradient(90deg, #FFF8F0, #FFFFFF);
+  border-bottom: 1rpx solid #F5F0E8;
+}
+
+.order-id {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.order-status {
+  font-size: 24rpx;
+  color: #C85F1A;
+  font-weight: 600;
+  background: #FFF0E0;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+}
+
+.order-body {
+  padding: 16rpx 32rpx 24rpx;
+}
+
+.order-row {
+  display: flex;
+  padding: 12rpx 0;
+}
+
+.row-label {
+  font-size: 26rpx;
+  color: #999999;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.row-value {
+  font-size: 26rpx;
+  color: #1A1A1A;
+  flex: 1;
+}
+
+.empty {
+  text-align: center;
+  padding: 160rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.btn-text {
+  display: inline-block;
+  margin-top: 40rpx;
+  padding: 16rpx 48rpx;
+  background: linear-gradient(135deg, #F08A3E, #E8782C);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  border-radius: 32rpx;
+}

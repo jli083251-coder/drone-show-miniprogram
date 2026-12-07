@@ -1,0 +1,50 @@
+<brand-header bind:measure="onHeaderMeasure" />
+<view class="page">
+  <view class="case-page-title">案例库</view>
+  <view class="filter-panel" style="top: {{stickyTop}}px;">
+    <view class="search-bar">
+      <view class="search-icon"></view>
+      <input
+        class="search-input"
+        type="text"
+        value="{{searchText}}"
+        placeholder="搜索案例、主题、节日或地点"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        focus="{{searchFocus}}"
+        bindinput="onSearchInput"
+      />
+      <view class="search-clear" wx:if="{{searchText}}" bindtap="clearSearch">×</view>
+    </view>
+
+    <view class="filter-bar">
+      <picker
+        class="filter-picker"
+        mode="multiSelector"
+        range="{{taxonomyColumns}}"
+        value="{{taxonomyPickerIndex}}"
+        bindcolumnchange="onTaxonomyColumnChange"
+        bindchange="onTaxonomyChange"
+        bindcancel="onTaxonomyCancel"
+      >
+        <view class="filter-item taxonomy-filter {{taxonomyIndex[0] > 0 ? 'active' : ''}}">
+          {{taxonomyLabel}} ▾
+        </view>
+      </picker>
+      <picker class="filter-picker" mode="selector" range="{{scaleOptions}}" value="{{scaleIdx}}" bindchange="onScaleChange">
+        <view class="filter-item {{scaleIdx > 0 ? 'active' : ''}}">
+          {{scaleOptions[scaleIdx]}} ▾
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="case-list" wx:if="{{filteredCases.length > 0}}">
+    <case-card wx:for="{{filteredCases}}" wx:key="id" case="{{item}}" bind:tap="goDetail"></case-card>
+  </view>
+
+  <view class="empty" wx:else>
+    <view class="empty-icon">🔍</view>
+    <view class="empty-text">没有符合条件的案例</view>
+  </view>
+</view>

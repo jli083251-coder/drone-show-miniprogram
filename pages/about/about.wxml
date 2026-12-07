@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-logo"><image class="hero-logo-img" src="/images/brand-logo.jpg" mode="aspectFit" aria-label="星幕演示 Logo"></image></view>
+    <view class="hero-name">星幕演示项目</view>
+    <view class="hero-slogan">无人机灯光表演小程序</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">关于我们</view>
+    <view class="section-content">
+      本项目是无人机灯光表演微信小程序演示，包含案例筛选、图集展示和定制需求填写。页面使用示例资料。
+    </view>
+  </view>
+
+</view>

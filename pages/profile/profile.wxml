@@ -1,0 +1,120 @@
+<view class="page">
+  <!-- 本机联系信息 -->
+  <view class="profile-header" wx:if="{{user}}">
+    <view class="avatar-wrap">
+      <image class="avatar-img" src="/images/avatar-default.png" mode="aspectFill"></image>
+    </view>
+    <view class="login-info">
+      <view class="login-text">{{maskedPhone}}</view>
+      <view class="login-sub">联系信息仅保存在本机</view>
+    </view>
+    <view class="logout-btn" bindtap="doLogout">清除</view>
+  </view>
+
+  <!-- 可选填写，不影响浏览和收藏 -->
+  <view class="profile-header" wx:else bindtap="showLoginModal">
+    <view class="avatar-wrap">
+      <image class="avatar-img" src="/images/avatar-default.png" mode="aspectFill"></image>
+    </view>
+    <view class="login-info">
+      <view class="login-text">填写联系电话</view>
+      <view class="login-sub">可选填写，用于本机预填定制需求</view>
+    </view>
+    <view class="login-arrow">›</view>
+  </view>
+
+  <!-- 登录弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideLoginModal">
+    <view class="modal-box" catchtap>
+      <view class="modal-title">保存联系电话</view>
+      <view class="modal-phone-wrap">
+        <text class="modal-phone-prefix">+86</text>
+        <input
+          class="modal-phone-input"
+          type="number"
+          maxlength="11"
+          placeholder="请输入手机号"
+          placeholder-style="color:#C0C0C0"
+          value="{{phoneInput}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+      <view class="modal-hint">仅保存在本机，发送客服清单时才会提供给顾问</view>
+      <view class="modal-btn" bindtap="doLogin">保 存</view>
+      <view class="modal-cancel" bindtap="hideLoginModal">取消</view>
+    </view>
+  </view>
+
+  <view class="order-card">
+    <view class="order-stat" bindtap="goOrders">
+      <view class="order-num">{{activeCount}}</view>
+      <view class="order-label">待发送意向</view>
+    </view>
+    <view class="order-divider"></view>
+    <view class="order-stat" bindtap="goOrders">
+      <view class="order-num">{{totalCount}}</view>
+      <view class="order-label">意向记录</view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-section-title">常用服务</view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goOrders">
+        <view class="menu-icon icon-orange">
+          <text class="menu-icon-emoji">📋</text>
+        </view>
+        <view class="menu-text">我的意向记录</view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item" bindtap="goFavorites">
+        <view class="menu-icon icon-blue">
+          <text class="menu-icon-emoji">❤</text>
+        </view>
+        <view class="menu-text">我的收藏</view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-section-title">帮助与反馈</view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goSupport">
+        <view class="menu-icon icon-blue">
+          <text class="menu-icon-emoji">💬</text>
+        </view>
+        <view class="menu-text-block">
+          <view class="menu-text">客服中心</view>
+          <view class="menu-subtitle">在线客服与常见问题</view>
+        </view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item" bindtap="goFeedback">
+        <view class="menu-icon icon-orange">
+          <text class="menu-icon-emoji">✎</text>
+        </view>
+        <view class="menu-text-block">
+          <view class="menu-text">意见反馈</view>
+          <view class="menu-subtitle">告诉我们您的建议</view>
+        </view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item" bindtap="goAbout">
+        <view class="menu-icon icon-gray">
+          <text class="menu-icon-emoji">🏢</text>
+        </view>
+        <view class="menu-text-block">
+          <view class="menu-text">关于星幕演示</view>
+          <view class="menu-subtitle">了解星幕演示项目</view>
+        </view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item" bindtap="openPrivacy">
+        <view class="menu-icon icon-gray"><text class="menu-icon-emoji">🔒</text></view>
+        <view class="menu-text">隐私保护指引</view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+</view>

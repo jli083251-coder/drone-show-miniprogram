@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="success-icon">✓</view>
+  <view class="success-title">{{order ? '意向已保存' : '未找到意向记录'}}</view>
+  <view class="success-message" wx:if="{{order}}">
+    <view class="success-desc">内容已保存在本机，还未发送给顾问。</view>
+    <view class="wechat-invite">先复制清单，再点击联系顾问，在客服会话中粘贴发送。</view>
+  </view>
+  <view class="order-card" wx:if="{{order}}">
+    <view class="wechat-card-title">您的定制需求</view>
+    <text class="inquiry-text" selectable>{{inquiryText}}</text>
+    <button class="copy-button" bindtap="copyInquiry">复制需求清单</button>
+    <button class="btn-primary" open-type="contact" session-from="booking-intent" show-message-card send-message-title="星幕演示 · 提交意向" send-message-path="pages/booking/booking">联系定制顾问</button>
+    <view class="local-note">仅打开会话不会自动发送清单，请粘贴后确认发送。</view>
+  </view>
+  <view class="actions">
+    <view class="btn-text" bindtap="goOrders">查看意向记录</view>
+    <view class="btn-text" bindtap="goHome">返回首页</view>
+  </view>
+</view>

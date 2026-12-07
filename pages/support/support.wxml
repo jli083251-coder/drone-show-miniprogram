@@ -1,0 +1,79 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-copy">
+      <view class="hero-kicker">
+        <view class="service-dot"></view>
+        <text>星幕演示 · 服务中心</text>
+      </view>
+      <view class="hero-title">有什么可以帮您？</view>
+      <view class="hero-desc">专属顾问随时为您解答</view>
+    </view>
+    <view class="hero-art">
+      <view class="hero-art-ring"></view>
+      <view class="hero-bubble">
+        <view class="hero-bubble-dot"></view>
+        <view class="hero-bubble-dot"></view>
+        <view class="hero-bubble-dot"></view>
+      </view>
+      <view class="hero-spark"></view>
+    </view>
+  </view>
+
+  <view class="contact-section">
+    <view class="section-heading">
+      <view class="section-title">联系顾问</view>
+      <view class="section-caption">为您解答演出与定制需求</view>
+    </view>
+
+    <button class="online-card" open-type="contact" hover-class="online-card-hover" aria-label="立即咨询在线客服">
+      <view class="contact-mark online-mark">
+        <view class="chat-outline">
+          <view class="chat-dot"></view>
+          <view class="chat-dot"></view>
+          <view class="chat-dot"></view>
+        </view>
+      </view>
+      <view class="contact-info">
+        <view class="contact-title">在线客服</view>
+        <view class="contact-desc">咨询演出方案与定制服务</view>
+      </view>
+      <view class="online-action">立即咨询 <text>›</text></view>
+    </button>
+
+  </view>
+
+  <view class="faq-section">
+    <view class="faq-heading">
+      <view>
+        <view class="section-title">常见问题</view>
+        <view class="section-caption">您可能还想了解</view>
+      </view>
+      <view class="faq-count">01 — 05</view>
+    </view>
+    <view class="faq-card">
+      <view
+        class="faq-item {{item.open ? 'expanded' : ''}}"
+        wx:for="{{faqList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="toggleFaq"
+      >
+        <view class="faq-q">
+          <text class="faq-index">0{{item.id}}</text>
+          <text class="faq-q-text">{{item.q}}</text>
+          <view class="faq-toggle {{item.open ? 'open' : ''}}">{{item.open ? '−' : '+'}}</view>
+        </view>
+        <view class="faq-a" wx:if="{{item.open}}">{{item.a}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="feedback-entry" bindtap="goFeedback">
+    <view class="feedback-mark">建议</view>
+    <view class="feedback-entry-copy">
+      <view class="feedback-entry-title">没找到想要的答案？</view>
+      <view class="feedback-entry-desc">去意见反馈告诉我们</view>
+    </view>
+    <view class="feedback-entry-arrow">去反馈 <text>›</text></view>
+  </view>
+</view>

@@ -1,0 +1,167 @@
+<view class="hardware-page" wx:if="{{product && product.layout === 'hardware'}}">
+  <view class="hardware-hero">
+    <view class="hardware-hero-copy">
+      <view class="hardware-eyebrow">星幕演示 · 产品介绍</view>
+      <view class="hardware-model">{{product.title}}</view>
+      <view class="hardware-hero-title">DEMO · 智能编队灯光系统</view>
+      <view class="hardware-hero-subtitle">{{product.heroLine}}</view>
+    </view>
+    <image class="hardware-hero-image" src="{{product.heroImage}}" mode="aspectFill"></image>
+    <view class="hardware-explore">专为表演设计 · 从创意到现场</view>
+  </view>
+
+  <view class="hardware-content">
+    <view class="hardware-metrics">
+      <view class="hardware-metric" wx:for="{{product.highlights}}" wx:key="label">
+        <view class="hardware-metric-value">{{item.value}}<text class="hardware-metric-unit">{{item.unit}}</text></view>
+        <view class="hardware-metric-label">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="hardware-introduction">
+      <view class="hardware-section-kicker">光影，从系统开始</view>
+      <view class="hardware-section-title">不止一架灯光机<view class="hardware-emphasis">一套完整的编队系统</view></view>
+      <view class="hardware-description">{{product.intro}}</view>
+      <view class="hardware-scenes">
+        <text wx:for="{{product.scenes}}" wx:key="*this" class="hardware-scene">{{item}}</text>
+      </view>
+    </view>
+    <view class="hardware-use-cases">
+      <view class="hardware-section-kicker">一机多用 / 表演创意</view>
+      <view class="hardware-section-title">以不同方式，点亮每个现场</view>
+      <view class="hardware-use-row"><text class="hardware-use-number">01</text><view><view class="hardware-use-title">灯光编队</view><view class="hardware-use-description">用图形、文字与灯光，讲述夜空中的故事。</view></view></view>
+      <view class="hardware-use-row"><text class="hardware-use-number">02</text><view><view class="hardware-use-title">主题灯影</view><view class="hardware-use-description">结合孔明灯等传统意象，编排节庆主题画面。</view></view></view>
+      <view class="hardware-use-row"><text class="hardware-use-number">03</text><view><view class="hardware-use-title">烟迹表演</view><view class="hardware-use-description">按方案选配烟雾套件，以飞行轨迹描绘天空。</view></view></view>
+    </view>
+    <view class="hardware-video-frame" wx:if="{{product.videoUrl}}">
+      <video wx:if="{{product.videoUrl}}" class="hardware-video" src="{{product.videoUrl}}" poster="{{product.image}}" controls show-center-play-btn></video>
+    </view>
+    <view class="hardware-feature" wx:for="{{product.features}}" wx:key="title">
+      <view class="hardware-section-kicker">0{{index + 1}} / 产品设计</view>
+      <view class="hardware-section-title">{{item.title}}</view>
+      <view class="hardware-description">{{item.description}}</view>
+      <image class="hardware-feature-image" src="{{item.image}}" mode="widthFix" lazy-load></image>
+      <view class="hardware-caption">{{item.caption}}</view>
+      <view class="hardware-feature-note" wx:if="{{item.metrics}}">{{item.metrics}}</view>
+    </view>
+    <view class="hardware-feature">
+      <view class="hardware-section-kicker">03 / 飞行与灯光</view>
+      <view class="hardware-section-title">精准编队，丰富表达</view>
+      <view class="hardware-control-grid">
+        <view class="hardware-control-card" wx:for="{{product.controlPoints}}" wx:key="title">
+          <view class="hardware-control-title">{{item.title}}</view>
+          <view class="hardware-control-description">{{item.description}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="hardware-feature">
+      <view class="hardware-section-kicker">04 / 动力配套</view>
+      <view class="hardware-section-title">智能电池，集中充电</view>
+      <view class="hardware-battery-images">
+        <view class="hardware-battery-item">
+          <image class="hardware-battery-image" src="{{product.battery.image}}" mode="aspectFit" lazy-load></image>
+          <text class="hardware-battery-caption">智能电池</text>
+        </view>
+        <view class="hardware-battery-item">
+          <image class="hardware-battery-image" src="{{product.battery.chargerImage}}" mode="aspectFit" lazy-load></image>
+          <text class="hardware-battery-caption">充电配套示意</text>
+        </view>
+      </view>
+      <view class="hardware-battery-specs">{{product.battery.voltage}} · {{product.battery.capacity}} · {{product.battery.energy}}</view>
+      <view class="hardware-description">{{product.battery.description}}</view>
+    </view>
+    <view class="hardware-feature">
+      <view class="hardware-section-kicker">05 / 软件协同</view>
+      <view class="hardware-section-title">让创意走向真实夜空</view>
+      <view class="hardware-workflow">
+        <view class="hardware-workflow-step" wx:for="{{product.software.steps}}" wx:key="*this"><text class="hardware-workflow-number">0{{index + 1}}</text>{{item}}</view>
+      </view>
+      <image class="hardware-feature-image" src="{{product.software.image}}" mode="widthFix" lazy-load></image>
+      <view class="hardware-caption">编排流程示意</view>
+      <view class="hardware-description">{{product.software.description}}</view>
+    </view>
+    <view class="hardware-feature hardware-accessory">
+      <view class="hardware-section-kicker">06 / 选配拓展</view>
+      <view class="hardware-section-title">{{product.accessory.title}}</view>
+      <image class="hardware-accessory-image" src="{{product.accessory.image}}" mode="aspectFit" lazy-load></image>
+      <view class="hardware-description">{{product.accessory.description}}</view>
+      <view class="hardware-feature-note">{{product.accessory.note}}</view>
+    </view>
+    <view class="hardware-feature hardware-specifications">
+      <view class="hardware-section-kicker">DEMO / 技术资料</view>
+      <view class="hardware-section-title">产品参数</view>
+      <view class="hardware-spec-row" wx:for="{{product.specs}}" wx:key="label">
+        <text class="hardware-spec-label">{{item.label}}</text>
+        <text class="hardware-spec-value">{{item.value}}</text>
+      </view>
+      <view class="hardware-spec-note">{{product.specificationNote}}</view>
+    </view>
+  </view>
+  <view class="purchase-bar">
+    <view class="purchase-copy">
+      <view class="purchase-product">{{product.productName}}</view>
+      <view class="purchase-caption">产品咨询 · 方案沟通</view>
+    </view>
+    <view class="purchase-button" bindtap="showPurchaseConfirmation" role="button" aria-label="点击购买，询问是否联系客服">
+      <text>点击购买</text><text class="purchase-arrow">›</text>
+    </view>
+  </view>
+</view>
+
+<view class="page" wx:elif="{{product}}">
+  <view class="video-frame">
+    <video
+      wx:if="{{product.videoUrl}}"
+      class="intro-video"
+      src="{{product.videoUrl}}"
+      poster="{{product.image}}"
+      controls
+      show-center-play-btn
+    ></video>
+    <view class="video-placeholder" wx:else>
+      <image class="video-poster" src="{{product.image}}" mode="aspectFill"></image>
+    </view>
+  </view>
+
+  <view class="intro-card">
+    <view class="product-eyebrow">产品介绍</view>
+    <view class="product-title">{{product.title}}主题表演</view>
+    <view class="product-subtitle">{{product.subtitle}}</view>
+    <view class="product-intro">{{product.intro}}</view>
+  </view>
+
+  <view class="detail-card">
+    <view class="section-title">参考参数</view>
+    <view class="parameter-row" wx:for="{{product.parameters}}" wx:key="*this">
+      <view class="parameter-dot"></view>
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <view class="detail-card" wx:if="{{product.accessoryImage}}">
+    <view class="section-title">DEMO 烟花／烟雾套件</view>
+    <image class="accessory-detail-image" src="{{product.accessoryImage}}" mode="widthFix" lazy-load></image>
+    <view class="product-intro">手册产品示意 · 套件需另行选配</view>
+  </view>
+
+  <view class="detail-card scenes-card">
+    <view class="section-title">适用场景</view>
+    <view class="scene-list">
+      <view class="scene-tag" wx:for="{{product.scenes}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="bottom-action">
+    <view class="customize-button" bindtap="goCustomize">立即定制</view>
+  </view>
+</view>
+
+<view class="purchase-dialog-mask" wx:if="{{showPurchaseDialog}}" catchtouchmove="preventDialogScroll">
+  <view class="purchase-dialog">
+    <view class="purchase-dialog-title">产品咨询</view>
+    <view class="purchase-dialog-message">是否联系客服了解产品详情？</view>
+    <view class="purchase-dialog-actions">
+      <button class="purchase-dialog-button purchase-dialog-cancel" bindtap="closePurchaseConfirmation">取消</button>
+      <button class="purchase-dialog-button purchase-dialog-confirm" open-type="contact" bindcontact="closePurchaseConfirmation" aria-label="确认，直接联系客服">前往客服</button>
+    </view>
+  </view>
+</view>

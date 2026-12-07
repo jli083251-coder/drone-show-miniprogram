@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/cases/cases",
+    "pages/booking/booking",
+    "pages/profile/profile",
+    "pages/case-detail/case-detail",
+    "pages/product-detail/product-detail",
+    "pages/gallery/gallery",
+    "pages/booking-success/booking-success",
+    "pages/orders/orders",
+    "pages/favorites/favorites",
+    "pages/support/support",
+    "pages/feedback/feedback",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "星幕演示",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFBF7"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#E8782C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页", "iconPath": "images/home.png", "selectedIconPath": "images/home-active.png" },
+      { "pagePath": "pages/cases/cases", "text": "案例", "iconPath": "images/cases.png", "selectedIconPath": "images/cases-active.png" },
+      { "pagePath": "pages/booking/booking", "text": "定制", "iconPath": "images/booking.png", "selectedIconPath": "images/booking-active.png" },
+      { "pagePath": "pages/profile/profile", "text": "我的", "iconPath": "images/profile.png", "selectedIconPath": "images/profile-active.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

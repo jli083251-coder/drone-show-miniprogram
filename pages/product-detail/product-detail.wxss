@@ -1,0 +1,637 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 150rpx;
+  box-sizing: border-box;
+  background: #FFFBF7;
+}
+
+.video-frame {
+  width: 100%;
+  height: 390rpx;
+  overflow: hidden;
+  border-radius: 24rpx;
+  background: #171622;
+  box-shadow: 0 8rpx 24rpx rgba(48, 29, 18, 0.12);
+}
+
+.intro-video,
+.video-placeholder,
+.video-poster {
+  width: 100%;
+  height: 100%;
+}
+
+.video-placeholder {
+  position: relative;
+}
+
+.video-poster,
+.video-placeholder-shade,
+.video-placeholder-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-placeholder-shade {
+  background: linear-gradient(180deg, rgba(15, 16, 27, 0.08), rgba(15, 16, 27, 0.58));
+}
+
+.video-placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-button {
+  width: 84rpx;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid rgba(255, 255, 255, 0.88);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.play-triangle {
+  width: 0;
+  height: 0;
+  margin-left: 6rpx;
+  border-top: 14rpx solid transparent;
+  border-bottom: 14rpx solid transparent;
+  border-left: 20rpx solid #FFFFFF;
+}
+
+.video-placeholder-label {
+  margin-top: 18rpx;
+  color: #24262A;
+  font-size: 24rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.45);
+}
+
+.intro-card,
+.detail-card {
+  margin-top: 24rpx;
+  padding: 30rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 20rpx rgba(180, 120, 60, 0.07);
+}
+
+.product-eyebrow {
+  color: #E8782C;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.product-title {
+  margin-top: 8rpx;
+  color: #2C201A;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.product-subtitle {
+  margin-top: 8rpx;
+  color: #8A6753;
+  font-size: 26rpx;
+}
+
+.product-intro {
+  margin-top: 22rpx;
+  color: #62564F;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.section-title {
+  margin: 0 0 20rpx;
+  color: #2C201A;
+  font-size: 30rpx;
+  font-weight: 650;
+}
+
+.parameter-row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 16rpx;
+  color: #62564F;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.parameter-dot {
+  width: 10rpx;
+  height: 10rpx;
+  flex-shrink: 0;
+  margin: 10rpx 14rpx 0 0;
+  border-radius: 50%;
+  background: #E8782C;
+}
+
+.scene-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.scene-tag {
+  padding: 12rpx 20rpx;
+  border-radius: 28rpx;
+  background: #FFF3E9;
+  color: #A95824;
+  font-size: 24rpx;
+}
+
+.bottom-action {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 251, 247, 0.96);
+  box-shadow: 0 -4rpx 18rpx rgba(60, 40, 25, 0.06);
+}
+
+.customize-button {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #F08A3E, #E8782C);
+  color: #24262A;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.customize-button:active {
+  opacity: 0.86;
+}
+
+/* DEMO brochure content: native text and extracted product illustrations. */
+.hardware-page {
+  min-height: 100vh;
+  padding-bottom: calc(176rpx + env(safe-area-inset-bottom));
+  background-color: #DDE1DF;
+  background-image:
+    radial-gradient(ellipse at 8% 18%, rgba(255, 255, 255, 0.72), transparent 58%),
+    radial-gradient(ellipse at 96% 66%, rgba(190, 196, 193, 0.32), transparent 62%),
+    linear-gradient(160deg, #DDE1DF 0%, #ECECE6 48%, #DDE1DF 100%);
+  background-repeat: no-repeat;
+  color: #24262A;
+}
+
+.hardware-hero {
+  position: relative;
+  height: 780rpx;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.hardware-hero-copy {
+  position: absolute;
+  top: 50rpx;
+  left: 40rpx;
+  right: 40rpx;
+}
+
+.hardware-eyebrow {
+  color: #BDBDBD;
+  font-size: 21rpx;
+  letter-spacing: 3rpx;
+}
+
+.hardware-model {
+  margin-top: 20rpx;
+  font-size: 76rpx;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 5rpx;
+}
+
+.hardware-hero-title {
+  margin-top: 10rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.hardware-hero-subtitle {
+  margin-top: 16rpx;
+  color: #D3D3D3;
+  font-size: 24rpx;
+}
+
+.hardware-hero-image {
+  position: absolute;
+  top: 290rpx;
+  left: 0;
+  width: 100%;
+  height: 470rpx;
+}
+
+.hardware-explore {
+  position: absolute;
+  bottom: 26rpx;
+  width: 100%;
+  color: #BDBDBD;
+  font-size: 19rpx;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.hardware-content {
+  padding: 0 28rpx 48rpx;
+}
+
+.hardware-metrics {
+  display: flex;
+  padding: 32rpx 0;
+  margin: -18rpx 0 0;
+  position: relative;
+  background: linear-gradient(135deg, #FDFCF8, #EEECE5);
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12rpx 32rpx rgba(40, 47, 43, 0.08);
+}
+
+.hardware-metric {
+  flex: 1;
+  text-align: center;
+  border-right: 1rpx solid #DAD5CA;
+}
+
+.hardware-metric:last-child {
+  border-right: none;
+}
+
+.hardware-metric-value {
+  color: #24262A;
+  font-size: 46rpx;
+  font-weight: 600;
+}
+
+.hardware-metric-unit {
+  margin-left: 7rpx;
+  font-size: 19rpx;
+  font-weight: 400;
+}
+
+.hardware-metric-label {
+  margin-top: 10rpx;
+  color: #747670;
+  font-size: 22rpx;
+}
+
+.hardware-introduction {
+  padding: 48rpx 12rpx 16rpx;
+}
+
+.hardware-section-kicker {
+  margin-bottom: 16rpx;
+  color: #88775B;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+}
+
+.hardware-section-title {
+  color: #24262A;
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hardware-emphasis {
+  color: #5F625C;
+}
+
+.hardware-description {
+  margin-top: 22rpx;
+  color: #646761;
+  font-size: 26rpx;
+  line-height: 1.85;
+}
+
+.hardware-scenes {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 24rpx;
+}
+
+.hardware-scene {
+  margin: 0 12rpx 12rpx 0;
+  padding: 10rpx 18rpx;
+  border: 1rpx solid rgba(135, 125, 105, 0.22);
+  background: rgba(252, 251, 246, 0.55);
+  border-radius: 24rpx;
+  color: #5D605A;
+  font-size: 22rpx;
+}
+
+.hardware-feature {
+  margin-top: 30rpx;
+  padding: 32rpx 26rpx;
+  border-radius: 26rpx;
+  background: rgba(253, 252, 248, 0.94);
+  border: 1rpx solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 10rpx 30rpx rgba(40, 47, 43, 0.055);
+}
+
+.hardware-feature-image {
+  display: block;
+  width: 100%;
+  margin-top: 28rpx;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+}
+
+.hardware-caption {
+  margin-top: 14rpx;
+  color: #909090;
+  font-size: 20rpx;
+  text-align: center;
+}
+
+.hardware-feature-note {
+  margin-top: 22rpx;
+  padding: 18rpx 22rpx;
+  border-left: 4rpx solid #C3B295;
+  border-radius: 6rpx 14rpx 14rpx 6rpx;
+  background: linear-gradient(115deg, #EBE5D9, #F3F1EB);
+  color: #5D605A;
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+.hardware-control-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 26rpx;
+}
+
+.hardware-control-card {
+  width: 48%;
+  box-sizing: border-box;
+  margin-bottom: 20rpx;
+  padding: 24rpx 22rpx;
+  border: 1rpx solid #DEDACF;
+  border-radius: 20rpx;
+  background: linear-gradient(145deg, #F8F6EF, #EDEFE8);
+}
+
+.hardware-control-title {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #292C26;
+  line-height: 1.5;
+}
+
+.hardware-control-description {
+  margin-top: 14rpx;
+  color: #71746D;
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+.hardware-battery-images {
+  display: flex;
+  margin-top: 28rpx;
+  padding: 26rpx 0;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+}
+
+.hardware-battery-item {
+  flex: 1;
+  text-align: center;
+}
+
+.hardware-battery-image {
+  display: block;
+  width: 100%;
+  height: 260rpx;
+}
+
+.hardware-battery-caption {
+  display: block;
+  margin-top: 14rpx;
+  color: #4E5249;
+  font-size: 22rpx;
+}
+
+.hardware-battery-specs {
+  margin-top: 28rpx;
+  color: #4E5249;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.hardware-workflow {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 28rpx;
+}
+
+.hardware-workflow-step {
+  width: 50%;
+  margin-bottom: 18rpx;
+  color: #51574D;
+  font-size: 24rpx;
+}
+
+.hardware-workflow-number {
+  margin-right: 14rpx;
+  color: #8B8B8B;
+  font-size: 20rpx;
+}
+
+.hardware-accessory-image {
+  display: block;
+  width: 100%;
+  height: 450rpx;
+  margin-top: 28rpx;
+  padding: 22rpx 0;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+}
+
+.hardware-specifications {
+  padding: 34rpx 26rpx;
+  border: 1rpx solid #DAD4C7;
+  border-radius: 24rpx;
+  background: linear-gradient(150deg, #F8F6EF, #EEEFE9);
+}
+
+.hardware-specifications .hardware-section-title {
+  margin-bottom: 26rpx;
+}
+
+.hardware-spec-row {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #E9EAE5;
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.hardware-spec-label {
+  width: 172rpx;
+  flex-shrink: 0;
+  padding-right: 12rpx;
+  color: #7A7D75;
+}
+
+.hardware-spec-value {
+  flex: 1;
+  color: #343931;
+  word-break: break-word;
+}
+
+.hardware-spec-note {
+  margin-top: 26rpx;
+  color: #999999;
+  font-size: 21rpx;
+  line-height: 1.8;
+}
+
+.hardware-video-frame {
+  height: 366rpx;
+  margin-top: 32rpx;
+  overflow: hidden;
+  border-radius: 20rpx;
+}
+
+.hardware-video {
+  width: 100%;
+  height: 100%;
+}
+
+.accessory-detail-image {
+  display: block;
+  width: 100%;
+  border-radius: 18rpx;
+}
+
+
+/* The hero keeps a neutral studio background; source diagrams sit on light cards. */
+.hardware-hero { background: radial-gradient(ellipse at 8% 2%, #34352F, #191B1E 62%); color: #FFFFFF; }
+.hardware-hero-image { display: block; }
+.hardware-hero-copy { z-index: 1; }
+.hardware-hero-title { color: #E7E5DF; font-size: 26rpx; letter-spacing: 2rpx; }
+.hardware-explore { z-index: 1; bottom: 32rpx; color: #B9B6B0; }
+.hardware-section-title { font-size: 34rpx; line-height: 1.55; }
+.hardware-feature-image { border: 1rpx solid #EBEBE7; box-sizing: border-box; }
+.hardware-battery-images { background: #EEEFE8; }
+.hardware-accessory-image { background: #EEEFE8; }
+.hardware-caption { color: #85887F; }
+.hardware-spec-note { color: #7A7D74; }
+.hardware-use-cases {
+  margin-top: 30rpx;
+  padding: 32rpx 26rpx;
+  border-radius: 26rpx;
+  background: rgba(253, 252, 248, 0.94);
+  border: 1rpx solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 10rpx 30rpx rgba(40, 47, 43, 0.055);
+}
+.hardware-use-row { display: flex; align-items: flex-start; padding: 24rpx 0; border-bottom: 1rpx solid #E9EAE5; }
+.hardware-use-row:last-child { border-bottom: none; padding-bottom: 0; }
+.hardware-use-number { margin-right: 22rpx; color: #AF9C7B; font-size: 24rpx; line-height: 1.6; }
+.hardware-use-title { color: #272C25; font-size: 27rpx; font-weight: 600; }
+.hardware-use-description { margin-top: 8rpx; color: #74786F; font-size: 24rpx; line-height: 1.7; }
+
+.purchase-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #1B1D20;
+  border-top: 1rpx solid #36383A;
+}
+
+.purchase-copy { flex: 1; min-width: 0; }
+.purchase-product { color: #F5F3ED; font-size: 25rpx; font-weight: 600; line-height: 1.5; }
+.purchase-caption { margin-top: 6rpx; color: #B7B6B0; font-size: 21rpx; line-height: 1.5; }
+.purchase-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 218rpx;
+  height: 88rpx;
+  border-radius: 44rpx;
+  background: linear-gradient(135deg, #F08A3E, #E8782C);
+  color: #FFFFFF;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+.purchase-button:active { opacity: 0.86; }
+.purchase-arrow { margin-left: 12rpx; font-size: 36rpx; }
+
+.purchase-dialog-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 17, 20, 0.55);
+}
+
+.purchase-dialog {
+  width: 590rpx;
+  padding: 44rpx 32rpx 32rpx;
+  box-sizing: border-box;
+  border-radius: 28rpx;
+  background: #FAF9F5;
+  box-shadow: 0 24rpx 80rpx rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+.purchase-dialog-title {
+  color: #24262A;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.purchase-dialog-message {
+  margin-top: 22rpx;
+  color: #666862;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.purchase-dialog-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 36rpx;
+}
+
+.purchase-dialog-actions button.purchase-dialog-button {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 84rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 84rpx;
+}
+
+.purchase-dialog-button::after { border: none; }
+.purchase-dialog-cancel { background: #ECEDE8; color: #62645F; }
+.purchase-dialog-confirm { background: #E8782C; color: #FFFFFF; }

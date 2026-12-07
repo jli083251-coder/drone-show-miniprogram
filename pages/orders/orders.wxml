@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{currentTab === 0 ? 'active' : ''}}" data-idx="0" bindtap="switchTab">待发送</view>
+    <view class="tab {{currentTab === 1 ? 'active' : ''}}" data-idx="1" bindtap="switchTab">全部</view>
+  </view>
+  <view class="local-note">记录仅保存在本机，发送情况以您与顾问的客服会话为准。</view>
+
+  <view class="order-list" wx:if="{{filteredOrders.length > 0}}">
+    <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-id">意向编号：{{item.id}}</text>
+        <text class="order-status">{{item.status}}</text>
+      </view>
+      <view class="order-body">
+        <view class="order-row">
+          <text class="row-label">无人机数量</text>
+          <text class="row-value">{{item.drones}}</text>
+        </view>
+        <view class="order-row">
+          <text class="row-label">地点</text>
+          <text class="row-value">{{item.region}} {{item.address}}</text>
+        </view>
+        <view class="order-row">
+          <text class="row-label">日期</text>
+          <text class="row-value">{{item.date}}</text>
+        </view>
+        <view class="order-row">
+          <text class="row-label">保存时间</text>
+          <text class="row-value">{{item.createTime}}</text>
+        </view>
+      </view>
+      <view class="inquiry-actions">
+        <button class="copy-button" data-id="{{item.id}}" bindtap="copyInquiry">复制清单</button>
+        <button class="copy-button" data-id="{{item.id}}" bindtap="goInquiry">查看并联系顾问</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">暂无意向记录</view>
+    <view class="btn-text" bindtap="goBooking">填写定制需求</view>
+  </view>
+</view>

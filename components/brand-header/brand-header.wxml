@@ -1,0 +1,20 @@
+<view class="brand-header" style="height: {{headerHeight}}px; padding-top: {{statusBarHeight}}px;">
+  <view class="brand-nav" style="height: {{navBarHeight}}px;">
+    <view wx:if="{{showBack}}" class="back-button" bindtap="onBack" aria-label="返回" role="button">
+      <view class="back-chevron"></view>
+    </view>
+    <view class="brand-lockup">
+      <image class="brand-logo" src="/images/brand-logo.jpg" mode="aspectFit" aria-label="星幕演示 Logo"></image>
+      <text class="brand-name">星幕演示</text>
+    </view>
+    <view wx:if="{{showActions}}" class="brand-actions" style="right: {{rightSpace}}px;">
+      <view class="brand-action search-action" bindtap="onSearchTap" aria-label="搜索案例" role="button">
+        <view class="header-search-icon"></view>
+      </view>
+      <view class="brand-action contact-action">
+        <image class="headset-icon" src="/images/headset.svg" mode="aspectFit" aria-hidden="true"></image>
+        <button class="contact-trigger" open-type="contact" aria-label="联系客服"></button>
+      </view>
+    </view>
+  </view>
+</view>

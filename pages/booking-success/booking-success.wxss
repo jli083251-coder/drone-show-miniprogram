@@ -1,0 +1,14 @@
+.page { min-height: 100vh; box-sizing: border-box; padding: 64rpx 32rpx; padding-bottom: calc(64rpx + env(safe-area-inset-bottom)); background: #FFFBF7; text-align: center; }
+.success-icon { width: 110rpx; height: 110rpx; margin: 0 auto; border-radius: 50%; background: #FFF0E3; color: #E8782C; font-size: 70rpx; line-height: 110rpx; }
+.success-title { margin-top: 24rpx; font-size: 40rpx; font-weight: 700; }
+.success-message { margin-top: 24rpx; padding: 24rpx; border-radius: 20rpx; background: #FFF5EC; font-size: 26rpx; line-height: 1.7; color: #766A63; }
+.wechat-invite { margin-top: 12rpx; color: #B85F2B; }
+.order-card { margin-top: 28rpx; padding: 28rpx; border-radius: 24rpx; background: #FFFFFF; text-align: left; }
+.wechat-card-title { font-weight: 600; font-size: 30rpx; }
+.inquiry-text { display: block; white-space: pre-wrap; font-size: 26rpx; line-height: 1.8; color: #54483F; margin: 24rpx 0; word-break: break-all; }
+.copy-button { margin: 24rpx 0; font-size: 28rpx; border-radius: 40rpx; color: #B85F2B; background: #FFF0E3; }
+.copy-button::after, .btn-primary::after { border: none; }
+.btn-primary { margin: 0; font-size: 28rpx; }
+.local-note { margin-top: 18rpx; color: #9B8E85; font-size: 22rpx; line-height: 1.6; }
+.actions { margin-top: 32rpx; }
+.btn-text { padding: 22rpx; font-size: 28rpx; color: #766A63; }

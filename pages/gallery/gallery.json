@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "精彩图库",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "brand-header": "/components/brand-header/brand-header"
+  }
+}

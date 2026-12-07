@@ -1,0 +1,102 @@
+.case-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(180, 120, 60, 0.08);
+}
+
+.case-card:active {
+  opacity: 0.92;
+  transform: scale(0.99);
+}
+
+.case-cover {
+  height: 280rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-cover-image,
+.case-cover-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.case-cover-shade {
+  background: linear-gradient(180deg, rgba(8, 12, 25, 0.06) 35%, rgba(8, 12, 25, 0.66) 100%);
+}
+
+.case-theme-tags {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  display: flex;
+  gap: 8rpx;
+}
+
+.case-theme-tag {
+  background: rgba(255, 255, 255, 0.95);
+  color: #A95720;
+  font-size: 20rpx;
+  font-weight: 600;
+  padding: 6rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.case-cover-tag {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  background: rgba(255, 255, 255, 0.95);
+  color: #C85F1A;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.case-info {
+  position: relative;
+  padding: 24rpx;
+  padding-right: 88rpx;
+}
+
+.case-brand-logo {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  width: 44rpx;
+  height: 52rpx;
+}
+
+.case-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 12rpx;
+}
+
+.case-meta {
+  display: flex;
+  gap: 24rpx;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: #888888;
+}
+
+.case-cover {
+  background: #101929;
+}
+.case-theme-tags {
+  right: 16rpx;
+  flex-wrap: wrap;
+  max-width: calc(100% - 140rpx);
+}

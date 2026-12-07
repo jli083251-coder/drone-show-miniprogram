@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "星幕演示",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#FFFBF7",
+  "usingComponents": {
+    "brand-header": "/components/brand-header/brand-header",
+    "case-card": "/components/case-card/case-card"
+  }
+}

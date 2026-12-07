@@ -1,0 +1,18 @@
+<view class="case-card" bindtap="onTap">
+  <view class="case-cover">
+    <image wx:if="{{case.cover}}" class="case-cover-image" src="{{case.cover}}" mode="aspectFill" lazy-load></image>
+    <view class="case-cover-shade"></view>
+    <view class="case-theme-tags">
+      <view class="case-theme-tag" wx:for="{{case.themes}}" wx:for-item="theme" wx:key="*this">{{theme}}</view>
+    </view>
+    <view class="case-cover-tag" wx:if="{{case.drones}}">{{case.drones}} 架</view>
+  </view>
+  <view class="case-info">
+    <image class="case-brand-logo" src="/images/brand-logo.jpg" mode="aspectFit" aria-label="星幕演示 Logo"></image>
+    <view class="case-title">{{case.title}}</view>
+    <view class="case-meta">
+      <text class="meta-item" wx:if="{{case.city}}">📍 {{case.city}}</text>
+      <text class="meta-item" wx:if="{{case.date}}">📅 {{case.date}}</text>
+    </view>
+  </view>
+</view>
